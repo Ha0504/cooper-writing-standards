@@ -1,0 +1,22 @@
+name: cooper-writing-standards
+display_name: "Cooper 写作规范"
+description: |
+  创建符合 Cooper 规范的技术文档：数据报告、周报、技术方案、会议纪要。
+  强制执行统一结构（结论先行、标题层级、表格格式）、数值校验（百分比汇总≠简单平均）、
+  自动验证（validate_doc.py）。适用于任何需要规范化文档的场景。
+
+instructions: |
+  当用户请求创建/编辑文档、写报告、整理纪要时，启用此技能。
+  1. 判断文档类型 → 读取对应模板（assets/*-template.md）
+  2. 按模板结构填充内容
+  3. 强制执行：表格数字 <br> 转义、百分比汇总 = 分子合计/分母合计
+  4. 创建后运行 scripts/validate_doc.py 验证
+  5. 详见 references/writing-standards.md 完整规范
+
+tools:
+  - file_read
+  - file_write
+  - code_execution
+  # Cooper MCP 工具（平台特定）
+  # - create_document
+  # - add_collaborator

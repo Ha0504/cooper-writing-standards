@@ -1,0 +1,29 @@
+name: cooper-writing-standards
+display_name: "Cooper 写作规范"
+description: |
+  创建符合 Cooper 规范的技术文档。强制执行文档结构、标题层级、表格数字转义、
+  数值计算校验（百分比汇总=分子合计/分母合计）。支持数据报告、周报、技术方案、会议纪要。
+
+instructions: |
+  当用户请求创建/编辑文档、写报告、整理纪要时，自动启用此技能。
+  工作流程：
+  1. 判断文档类型 → Read 读取 assets/*-template.md 对应模板
+  2. 按模板结构填充内容
+  3. 强制规则：
+     - 只有一个 H1
+     - 表格数字后加 ` <br>` 转义
+     - 百分比汇总 = 分子合计/分母合计（非简单平均）
+     - 结论先行，量化表达
+  4. 创建到 Cooper：用 mcp__cooper__createCooperDocument
+  5. 运行 python3 scripts/validate_doc.py 验证
+  6. 按需添加协作者：mcp__cooper__addCooperDocumentCooperators
+
+tools:
+  - Read
+  - Write
+  - Bash
+  # Cooper MCP 工具（Claude Code 内置）
+  - mcp__cooper__createCooperDocument
+  - mcp__cooper__addCooperDocumentCooperators
+  - mcp__cooper__getCooperSpaceDirectory
+  - mcp__cooper__listCooperSpaces
